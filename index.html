@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main>
+        <header>
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Alternar modo claro e escuro">
+                <span class="theme-toggle__icon">🌙</span>
+            </button>
+            <h1 id="profiles-title">Quem está assistindo?</h1>
+        </header>
+
+        <section class="profiles" aria-labelledby="profiles-title">
+            <ul class="profiles__list">
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" class="perfil profile__button" data-perfil-nome="KONGFIT" data-perfil-imagem="/assets/perfil-5.png">
+                        <ol class="profile__details">
+                            <li class="profile__image">
+                                <img src="/assets/perfil-5.png"
+                                    alt="Caricatura estilizada de um homem em ambiente fitness moderno, com frases motivacionais ao fundo.">
+                            </li>
+                            <li class="profile__name">
+                                <span>KONGFIT</span>
+                            </li>
+                        </ol>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" class="perfil profile__button" data-perfil-nome="KING OF WAR" data-perfil-imagem="/assets/perfil-2.png">
+                        <ol class="profile__details">
+                            <li class="profile__image">
+                                <img src="/assets/perfil-2.png"
+                                    alt="Caricatura estilizada de um homem armado em um cenário urbano moderno e ensolarado.">
+                            </li>
+                            <li class="profile__name">
+                                <span>KING OF WAR</span>
+                            </li>
+                        </ol>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" class="perfil profile__button" data-perfil-nome="CYCLE" data-perfil-imagem="/assets/perfil-3.png">
+                        <ol class="profile__details">
+                            <li class="profile__image">
+                                <img src="/assets/perfil-3.png"
+                                    alt="Caricatura estilizada de um homem motociclista em um lobby moderno e elegante à noite.">
+                            </li>
+                            <li class="profile__name">
+                                <span>CYCLE</span>
+                            </li>
+                        </ol>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" class="perfil profile__button" data-perfil-nome="TURISTA MARLEY" data-perfil-imagem="/assets/perfil-6.png">
+                        <ol class="profile__details">
+                            <li class="profile__image">
+                                <img src="/assets/perfil-6.png"
+                                    alt="Homem turistando pelo museu do Reggae no Maranhão.">
+                            </li>
+                            <li class="profile__name">
+                                <span>TURISTA MARLEY</span>
+                            </li>
+                        </ol>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" class="perfil profile__button" data-perfil-nome="LABUTA" data-perfil-imagem="/assets/perfil-7.png">
+                        <ol class="profile__details">
+                            <li class="profile__image">
+                                <img src="/assets/perfil-7.png"
+                                    alt="Caricatura estilizada de um homem em um elevador saindo do trabalho.">
+                            </li>
+                            <li class="profile__name">
+                                <span>LABUTA</span>
+                            </li>
+                        </ol>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

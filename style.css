@@ -1,0 +1,471 @@
+/* Reset básico */
+* {
+    margin: 0;
+    /* Remove espaçamentos padrão entre elementos */
+    padding: 0;
+    /* Remove espaçamentos internos padrão */
+    box-sizing: border-box;
+    /* Inclui padding e border no cálculo da largura e altura */
+}
+
+/* Corpo da página */
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    /* Define as fontes usadas na página */
+    background-color: #000;
+    /* Define fundo preto, típico do visual Netflix */
+    color: #fff;
+    /* Define cor do texto em branco */
+    min-height: 100vh;
+    /* Garante altura mínima igual à altura da janela */
+    display: flex;
+    /* Usa flexbox para centralizar o conteúdo */
+    justify-content: center;
+    /* Centraliza horizontalmente */
+    align-items: center;
+    /* Centraliza verticalmente */
+}
+
+/* Main container */
+main {
+    width: 100%;
+    /* Ocupa toda largura disponível */
+    max-width: 1200px;
+    /* Limita a largura máxima para melhorar a leitura */
+    padding: 2rem;
+    /* Cria espaçamento interno ao redor do conteúdo */
+    text-align: center;
+    /* Centraliza o texto dentro do main */
+}
+
+/* Header */
+header {
+    margin-bottom: 3rem;
+    /* Espaço entre o título e a seção de perfis */
+    position: relative;
+    /* Permite posicionar o botão toggle de forma absoluta */
+}
+
+/* Botão de alternar tema */
+.theme-toggle {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    /* Remove fundo padrão do botão */
+    border: none;
+    /* Remove borda padrão */
+    cursor: pointer;
+    /* Mostra que o elemento é clicável */
+    font-size: 1.5rem;
+    /* Tamanho do ícone */
+    padding: 0.5rem;
+    /* Espaçamento interno */
+    border-radius: 70%;
+    /* Botão retangular */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    /* Anima mudanças de cor e escala */
+    display: flex;
+    /* Usa flexbox para centralizar o ícone */
+    align-items: center;
+    /* Centraliza verticalmente */
+    justify-content: center;
+    /* Centraliza horizontalmente */
+}
+
+/* Estado hover do botão */
+.theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    /* Fundo semitransparente em tema escuro */
+    transform: scale(1.1);
+    /* Aumenta ligeiramente o botão */
+}
+
+/* Estado focus para acessibilidade */
+.theme-toggle:focus {
+    outline: 2px solid #fff;
+    /* Contorno branco para destaque */
+    outline-offset: 2px;
+    /* Espaço entre contorno e botão */
+}
+
+/* Tema Light Mode */
+body.light-mode {
+    background-color: #f5f5f5;
+    /* Fundo claro cinzento */
+    color: #333;
+    /* Texto escuro */
+}
+
+body.light-mode .theme-toggle {
+    color: #333;
+    /* Ícone escuro no light mode */
+}
+
+body.light-mode .theme-toggle:hover {
+    background-color: rgba(51, 51, 51, 0.1);
+    /* Fundo semitransparente em tema claro */
+}
+
+body.light-mode .theme-toggle:focus {
+    outline-color: #333;
+    /* Contorno escuro no light mode */
+}
+
+body.light-mode h1 {
+    color: #333;
+    /* Título escuro no light mode */
+}
+
+body.light-mode .profile__button {
+    background-color: rgba(0, 0, 0, 0.05);
+    /* Fundo sutil para botões no light mode */
+}
+
+body.light-mode .profile__button:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+    /* Fundo mais escuro no hover */
+}
+
+body.light-mode .profile__button:focus {
+    outline-color: #333;
+    /* Contorno escuro no light mode */
+}
+
+body.light-mode .profile__name span {
+    color: #333;
+    /* Texto do nome escuro no light mode */
+}
+
+h1 {
+    font-size: 3rem;
+    /* Tamanho grande para destacar o título */
+    font-weight: 400;
+    /* Peso médio para manter o estilo leve */
+    margin-bottom: 1rem;
+    /* Espaço abaixo do título */
+}
+
+/* Seção de perfis */
+.profiles {
+    display: flex;
+    /* Usa flexbox para alinhar a seção internamente */
+    justify-content: center;
+    /* Centraliza horizontalmente os filhos */
+    align-items: center;
+    /* Centraliza verticalmente os filhos */
+}
+
+.profiles__list {
+    list-style: none;
+    /* Remove marcadores da lista */
+    display: flex;
+    /* Exibe itens em linha com flexbox */
+    gap: 2rem;
+    /* Espaço entre cada item da lista */
+    flex-wrap: wrap;
+    /* Permite quebrar em várias linhas quando necessário */
+    justify-content: center;
+    /* Centraliza os itens da lista */
+}
+
+/* Item de perfil */
+.profile {
+    display: flex;
+    /* Usa flexbox para organizar o conteúdo interno */
+    flex-direction: column;
+    /* Organiza os elementos em coluna */
+    align-items: center;
+    /* Centraliza os elementos dentro da coluna */
+}
+
+.profile__button {
+    background: none;
+    /* Remove fundo padrão do botão */
+    border: none;
+    /* Remove borda padrão */
+    cursor: pointer;
+    /* Mostra que o elemento é clicável */
+    display: flex;
+    /* Usa flexbox para alinhar a imagem e o texto */
+    flex-direction: column;
+    /* Coloca a imagem acima do texto */
+    align-items: center;
+    /* Centraliza o conteúdo do botão */
+    padding: 1rem;
+    /* Adiciona espaçamento interno ao botão */
+    border-radius: 0.5rem;
+    /* Arredonda os cantos do botão */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Anima transformações e sombra suavemente */
+}
+
+.profile__button:hover {
+    transform: scale(1.05);
+    /* Aumenta ligeiramente o botão ao passar o mouse */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3); /* Cria brilho ao redor do botão no hover */
+}
+
+.profile__button:focus {
+    outline: 2px solid #fff;
+    /* Delimita o botão focado para acessibilidade */
+    outline-offset: 2px;
+    /* Separa o contorno do conteúdo do botão */
+}
+
+/* Detalhes do perfil (lista ordenada) */
+.profile__details {
+    list-style: none;
+    /* Remove marcadores da lista */
+    display: flex;
+    /* Usa flexbox para alinhar os elementos */
+    flex-direction: column;
+    /* Organiza os elementos em coluna (imagem acima do nome) */
+    align-items: center;
+    /* Centraliza os elementos */
+    gap: 2rem;
+    /* Espaço entre imagem e nome */
+}
+
+/* Item da imagem */
+.profile__image {
+    display: flex;
+    /* Usa flexbox para centralizar a imagem */
+    justify-content: center;
+    /* Centraliza horizontalmente */
+    align-items: center;
+    /* Centraliza verticalmente */
+}
+
+/* Imagem do perfil */
+.profile__image img {
+    width: flex;
+    /* Define largura fixa para a imagem */
+    height: flex;
+    /* Define altura fixa para a imagem */
+    border-radius: 0%;
+    /* Mantém a borda quadrada (pode mudar para 50% se quiser círculo) */
+    object-fit: cover;
+    /* Corta a imagem mantendo proporção para preencher a área */
+}
+
+/* Item do nome */
+.profile__name {
+    display: flex;
+    /* Usa flexbox para centralizar o nome */
+    justify-content: center;
+    /* Centraliza horizontalmente */
+    align-items: center;
+    /* Centraliza verticalmente */
+}
+
+/* Texto do perfil */
+.profile__name span {
+    font-size: 1.2rem;
+    /* Define tamanho de fonte maior para o nome */
+    font-weight: 300;
+    /* Usa peso leve para o texto */
+    color: #fff;
+    /* Garante texto branco */
+}
+
+/* Responsividade - Mobile Pequeno (< 480px) */
+@media (max-width: 479px) {
+    main {
+        padding: 1rem;
+        /* Reduz padding em telas muito pequenas */
+    }
+
+    header {
+        margin-bottom: 2rem;
+        /* Reduz espaçamento inferior do header */
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        /* Tamanho mínimo para o título em mobile */
+        font-weight: 400;
+        margin-bottom: 1.5rem;
+    }
+
+    .theme-toggle {
+        font-size: 1.2rem;
+        /* Reduz o tamanho do ícone em telas pequenas */
+        top: 0.5rem;
+        /* Ajusta posição vertical */
+        right: 0.5rem;
+        /* Ajusta posição horizontal */
+        padding: 0.4rem;
+        /* Reduz padding */
+    }
+
+    .profiles__list {
+        gap: 0.75rem;
+        /* Reduz gap entre perfis */
+        flex-direction: column;
+        /* Exibe perfis em coluna em telas muito pequenas */
+    }
+
+    .profile__image img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .profile__name span {
+        font-size: 0.85rem;
+        line-height: 1.3;
+    }
+
+    .profile__button {
+        padding: 0.75rem;
+        border-radius: 0.4rem;
+    }
+}
+
+/* Responsividade - Mobile (480px - 768px) */
+@media (min-width: 480px) and (max-width: 768px) {
+    main {
+        padding: 1.5rem;
+    }
+
+    header {
+        margin-bottom: 2.5rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+        font-weight: 400;
+        margin-bottom: 1.5rem;
+    }
+
+    .theme-toggle {
+        font-size: 1.3rem;
+        /* Tamanho médio para mobile */
+        top: 0.75rem;
+        right: 0.75rem;
+    }
+
+    .profiles__list {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .profile__image img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile__name span {
+        font-size: 0.95rem;
+        font-weight: 300;
+    }
+
+    .profile__button {
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+    }
+}
+
+/* Responsividade - Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    main {
+        padding: 2rem;
+        max-width: 900px;
+    }
+
+    header {
+        margin-bottom: 2.5rem;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        font-weight: 400;
+        margin-bottom: 1.5rem;
+    }
+
+    .theme-toggle {
+        font-size: 1.4rem;
+        /* Tamanho maior para tablet */
+        top: 1rem;
+        right: 1rem;
+        padding: 0.6rem;
+    }
+
+    .profiles__list {
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .profile__image img {
+        width: 110px;
+        height: 110px;
+    }
+
+    .profile__name span {
+        font-size: 1.05rem;
+        font-weight: 300;
+    }
+
+    .profile__button {
+        padding: 1rem;
+        border-radius: 0.5rem;
+    }
+
+    .profile__button:hover {
+        transform: scale(1.08);
+    }
+}
+
+/* Responsividade - Desktop Grande (> 1024px) */
+@media (min-width: 1025px) {
+    main {
+        padding: 2rem;
+        max-width: 1200px;
+    }
+
+    header {
+        margin-bottom: 3rem;
+    }
+
+    h1 {
+        font-size: 3rem;
+        font-weight: 400;
+        margin-bottom: 1rem;
+    }
+
+    .theme-toggle {
+        font-size: 1.5rem;
+        /* Tamanho padrão para desktop */
+        top: 1rem;
+        right: 1rem;
+        padding: 0.5rem;
+    }
+
+    .profiles__list {
+        gap: 2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .profile__image img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .profile__name span {
+        font-size: 1.2rem;
+        font-weight: 300;
+    }
+
+    .profile__button {
+        padding: 1rem;
+        border-radius: 0.5rem;
+    }
+
+    .profile__button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+}
